@@ -102,7 +102,7 @@ const sendEmailsFromCsv = ({ csvFile, templateFile, subjectBuilder, res }) => {
 app.post("/send-emails", async (req, res) => {
   return sendEmailsFromCsv({
     csvFile: "contacts.csv",
-    templateFile: "QA.html",
+    templateFile: "email_template.html",
     subjectBuilder: ({ company }) => `NIT Silchar Graduate | May I Be Your Next Hire at ${company}?`,
     res,
   });
@@ -112,7 +112,7 @@ app.post("/follow-up", async (req, res) => {
   return sendEmailsFromCsv({
     csvFile: "followup.csv",
     templateFile: "Follow_up.html",
-    subjectBuilder: ({ company }) => `Following up on my application at ${company}`,
+    subjectBuilder: ({ company }) => `Following up on my application at ${company} dated 8/7/26`,
     res,
   });
 });
